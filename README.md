@@ -44,8 +44,20 @@
 git pull
 ```
 
-## Один тяжёлый инструмент отдельно
+## Сканер Squirrel — отдельно, в Releases
 
-Технический аудит использует сканер `squirrel.exe` (~123 МБ) — он **не** в репозитории.
-Скачай его отдельно и положи в `.claude/skills/bitrix-technical-audit/tools/squirrel.exe`
-(на macOS сканер не запускается — техаудит там опирается на остальные проверки из методики).
+Технический аудит использует сканер SquirrelScan (~118 МБ) — в git он не влезает (лимит 100 МБ),
+поэтому лежит в [**Releases**](https://github.com/StanislavKlodt/addu-audit-skills/releases).
+Скачай бинарь **под свою ОС** и положи в `.claude/skills/bitrix-technical-audit/tools/`:
+
+- **Windows:** `squirrel.exe`
+- **macOS:** `squirrel` (после скачивания `chmod +x tools/squirrel`)
+
+Без сканера техаудит всё равно работает — методика опирается и на другие проверки, — но без
+данных SquirrelScan.
+
+## Эталоны для сверки
+
+Готовые примеры аудитов «как должно получиться» —
+[addu-audit-examples](https://github.com/StanislavKlodt/addu-audit-examples). Сделал аудит по
+методике — сверься с примером того же типа.

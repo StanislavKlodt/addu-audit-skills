@@ -25,7 +25,7 @@ description: Провести технический аудит сайта на 
 
 ## Требования
 
-- **squirrelscan CLI** — `tools/squirrel.exe` (v0.0.38). Быстрый скан 230+ правил (SEO, meta, security, broken links, performance). Альтернатива — скилл `audit-website`.
+- **squirrelscan CLI** (v0.0.38) — бинарь в `tools/`: `tools/squirrel.exe` на Windows, `tools/squirrel` на macOS (скачивается из Releases репозитория, см. INSTALL). Быстрый скан 230+ правил (SEO, meta, security, broken links, performance). Альтернатива — скилл `audit-website`.
 - **Chrome DevTools MCP / Playwright MCP** — ручные HTTP-проверки, заголовки, скриншоты, Core Web Vitals.
 - **Доступ в админку 1С-Битрикс** — опционально, для внутреннего контура.
 
@@ -41,7 +41,10 @@ title/description, security headers, cookie flags, вес HTML/ресурсов,
 публичность `/bitrix/admin/`. Результат: список внешне подтверждённых проблем + список гипотез для админки.
 
 ```
-tools\squirrel.exe <url>   # быстрый скан, сохрани XML в audits/{slug}-assets/
+# Windows:
+tools\squirrel.exe <url>    # быстрый скан, сохрани XML в audits/{slug}-assets/
+# macOS:
+./tools/squirrel <url>
 ```
 
 ### Шаг 2: Внутренний аудит в админке (если есть доступ)

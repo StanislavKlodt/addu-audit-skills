@@ -38,17 +38,24 @@ git clone https://github.com/StanislavKlodt/addu-152fz-toolkit
 Открой папку репозитория в Claude Code. Скиллы из `.claude/skills/` подхватятся автоматически —
 их видно по `/`-меню. Можно попросить аудит словами или вызвать `run-audits` напрямую.
 
-## 4. (опционально) сканер для техаудита
+## 4. (опционально) сканер SquirrelScan для техаудита
 
-Технический аудит использует `squirrel.exe` (~123 МБ, только Windows). Скачай его отдельно и
-положи в:
+Сканер (~118 МБ) лежит в [Releases](https://github.com/StanislavKlodt/addu-audit-skills/releases),
+не в git. Скачай бинарь под свою ОС и положи в `.claude/skills/bitrix-technical-audit/tools/`:
 
+**Windows:**
 ```
-.claude/skills/bitrix-technical-audit/tools/squirrel.exe
+tools/squirrel.exe
+```
+
+**macOS:**
+```
+tools/squirrel
+chmod +x .claude/skills/bitrix-technical-audit/tools/squirrel
 ```
 
 Без него техаудит всё равно работает (методика опирается и на другие проверки), но без данных
-сканера SquirrelScan.
+SquirrelScan.
 
 ## Результаты
 

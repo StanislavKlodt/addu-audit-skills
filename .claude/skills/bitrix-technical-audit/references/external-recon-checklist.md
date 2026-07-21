@@ -6,7 +6,10 @@
 ## 1. Автоматический скан squirrelscan
 
 ```
+# Windows:
 tools\squirrel.exe <url>
+# macOS:
+./tools/squirrel <url>
 ```
 Сохрани XML в `audits/{slug}-assets/`. Фиксируй: общий балл/grade, кол-во пройденных/предупреждений/проваленных.
 Коммерчески понятные находки, которые он ловит: нет sitemap/robots, пустой title, нет H1, короткий description,

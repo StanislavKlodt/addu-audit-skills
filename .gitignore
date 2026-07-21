@@ -1,8 +1,9 @@
 # Клиентские результаты аудитов — в репозиторий не коммитим
 output/
 
-# Тяжёлый сканер техаудита (~123 МБ) — ставится отдельно
+# Тяжёлый сканер техаудита (~118 МБ) — ставится отдельно из Releases
 .claude/skills/bitrix-technical-audit/tools/squirrel.exe
+.claude/skills/bitrix-technical-audit/tools/squirrel
 
 # Локальные настройки агентов
 .claude/settings.local.json
