@@ -1,0 +1,15 @@
+# Клиентские результаты аудитов — в репозиторий не коммитим
+output/
+
+# Тяжёлый сканер техаудита (~123 МБ) — ставится отдельно
+.claude/skills/bitrix-technical-audit/tools/squirrel.exe
+
+# Локальные настройки агентов
+.claude/settings.local.json
+.codex/
+.DS_Store
+Thumbs.db
+
+# Питоновский мусор
+__pycache__/
+*.pyc
