@@ -25,7 +25,7 @@ description: Провести технический аудит сайта на 
 
 ## Требования
 
-- **squirrelscan CLI** (v0.0.38) — бинарь в `tools/`: `tools/squirrel.exe` на Windows, `tools/squirrel` на macOS (скачивается из Releases репозитория, см. INSTALL). Быстрый скан 230+ правил (SEO, meta, security, broken links, performance). Альтернатива — скилл `audit-website`.
+- **SquirrelScan CLI** — официальный сканер (squirrelscan.com), после установки команда `squirrel` доступна глобально из любой папки (на Windows — `squirrel.exe`); установка описана в `INSTALL.md`. Быстрый скан 230+ правил (SEO, meta, security, broken links, performance). Альтернатива — скилл `audit-website`.
 - **Chrome DevTools MCP / Playwright MCP** — ручные HTTP-проверки, заголовки, скриншоты, Core Web Vitals.
 - **Доступ в админку 1С-Битрикс** — опционально, для внутреннего контура.
 
@@ -41,11 +41,10 @@ title/description, security headers, cookie flags, вес HTML/ресурсов,
 публичность `/bitrix/admin/`. Результат: список внешне подтверждённых проблем + список гипотез для админки.
 
 ```
-# Windows:
-tools\squirrel.exe <url>    # быстрый скан, сохрани XML в audits/{slug}-assets/
-# macOS:
-./tools/squirrel <url>
+squirrel audit <url> -f json -o audits/{slug}-assets/squirrel.json
 ```
+Команда `squirrel` — из PATH после установки (на Windows `squirrel.exe`). `-m N` ограничивает
+число страниц. Сохрани JSON-отчёт в `audits/{slug}-assets/`.
 
 ### Шаг 2: Внутренний аудит в админке (если есть доступ)
 **Прочитай `references/admin-panel-checklist.md`** (блоки A–F): обновления и лицензия, Проверка системы,
@@ -87,14 +86,13 @@ bitrix-technical-audit/
 │   ├── external-recon-checklist.md   # внешний контур (squirrelscan + HTTP/SEO/security)
 │   ├── admin-panel-checklist.md      # внутренний контур (блоки A–F)
 │   └── commercial-packaging.md       # скрипт продажи + перевод в бизнес-эффект + приоритизация
-├── tools/squirrel.exe                # squirrelscan CLI (тяжёлый бинарь, в git не коммитить)
-└── references/                        # чек-листы
+└── (SquirrelScan CLI ставится глобально, команда `squirrel` — см. INSTALL.md, не в репозитории)
 
 Результаты НЕ хранятся в папке скилла. Всё пишется в единый корень:
 output/{domain}/tech/
 ├── {YYYY-MM-DD}-bitrix-tech-audit.md   # MD-черновик (источник правды)
 ├── index.html                          # клиентский HTML-deliverable
-└── _assets/                            # squirrel XML, скриншоты (сырые данные)
+└── _assets/                            # squirrel JSON, скриншоты (сырые данные)
 ```
 
 ## Эталон (исторический, до переезда в Presale)

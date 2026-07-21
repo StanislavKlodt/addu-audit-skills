@@ -6,12 +6,10 @@
 ## 1. Автоматический скан squirrelscan
 
 ```
-# Windows:
-tools\squirrel.exe <url>
-# macOS:
-./tools/squirrel <url>
+squirrel audit <url> -f json -o audits/{slug}-assets/squirrel.json
 ```
-Сохрани XML в `audits/{slug}-assets/`. Фиксируй: общий балл/grade, кол-во пройденных/предупреждений/проваленных.
+Команда `squirrel` — из PATH после установки (на Windows `squirrel.exe`; установка в `INSTALL.md`).
+Сохрани JSON-отчёт в `audits/{slug}-assets/`. Фиксируй: общий балл/grade, кол-во пройденных/предупреждений/проваленных.
 Коммерчески понятные находки, которые он ловит: нет sitemap/robots, пустой title, нет H1, короткий description,
 нет canonical, нет Open Graph, нет CSP/HSTS/защиты от clickjacking, формы без CAPTCHA, картинки без размеров (CLS),
 тяжёлый CSS/страница, viewport запрещает масштабирование, элементы без доступного текста.

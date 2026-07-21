@@ -38,24 +38,37 @@ git clone https://github.com/StanislavKlodt/addu-152fz-toolkit
 Открой папку репозитория в Claude Code. Скиллы из `.claude/skills/` подхватятся автоматически —
 их видно по `/`-меню. Можно попросить аудит словами или вызвать `run-audits` напрямую.
 
-## 4. (опционально) сканер SquirrelScan для техаудита
+## 4. Сканер SquirrelScan для техаудита
 
-Сканер (~118 МБ) лежит в [Releases](https://github.com/StanislavKlodt/addu-audit-skills/releases),
-не в git. Скачай бинарь под свою ОС и положи в `.claude/skills/bitrix-technical-audit/tools/`:
+Техаудит использует официальный CLI [SquirrelScan](https://squirrelscan.com/download). Ставится
+один раз, дальше команда `squirrel` доступна из любой папки. Аккаунт для локального аудита
+не нужен.
 
-**Windows:**
-```
-tools/squirrel.exe
-```
+### macOS и Linux
 
-**macOS:**
-```
-tools/squirrel
-chmod +x .claude/skills/bitrix-technical-audit/tools/squirrel
+```bash
+curl -fsSL https://install.squirrelscan.com | bash
 ```
 
-Без него техаудит всё равно работает (методика опирается и на другие проверки), но без данных
-SquirrelScan.
+### Windows
+
+Скрипта-установщика под Windows нет — скачай exe со страницы релизов и положи в папку из `PATH`
+(или запускай по полному пути):
+
+1. Открой https://github.com/squirrelscan/squirrelscan/releases/latest
+2. Скачай `squirrel-<версия>-windows-x64.exe`
+3. Переименуй в `squirrel.exe` и положи, например, в `C:\Windows\System32\` (или любую папку из `PATH`).
+
+### Проверка
+
+```bash
+squirrel self version      # покажет версию
+squirrel audit example.com # пробный аудит
+```
+
+Отчёт в файл: `squirrel audit example.com -f json -o report.json` (`-m N` — ограничить число
+страниц). Без сканера техаудит всё равно работает (методика опирается и на другие проверки),
+но без данных SquirrelScan.
 
 ## Результаты
 
